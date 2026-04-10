@@ -1,15 +1,17 @@
-const CACHE_NAME = "utqh-cache-v3";
+const CACHE_NAME = "utqh-cache-v4";
+const BASE_PATH = self.location.pathname.replace(/\/sw\.js$/, "");
+const toBase = (path) => `${BASE_PATH}${path}`;
 const ASSETS_TO_CACHE = [
-  "/",
-  "/index.html",
-  "/styles.css",
-  "/app.js",
-  "/pwa-register.js",
-  "/offline.html",
-  "/manifest.webmanifest",
-  "/icons/icon-192.svg",
-  "/icons/icon-512.svg",
-  "/icons/logo-sekolah.png"
+  `${BASE_PATH}/`,
+  toBase("/index.html"),
+  toBase("/styles.css"),
+  toBase("/app.js"),
+  toBase("/pwa-register.js"),
+  toBase("/offline.html"),
+  toBase("/manifest.webmanifest"),
+  toBase("/icons/icon-192.svg"),
+  toBase("/icons/icon-512.svg"),
+  toBase("/icons/logo-sekolah.png")
 ];
 
 self.addEventListener("install", (event) => {
@@ -45,7 +47,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
           return response;
         })
-        .catch(() => caches.match("/offline.html"));
+        .catch(() => caches.match(toBase("/offline.html")));
     })
   );
 });
