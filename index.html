@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Hafazan UTQH</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Dashboard Hafazan</p>
+          <h1>Rekod Hafazan UTQH calon SPM 2026</h1>
+          <p class="hero-credit">Smart Dashboard v1.0 developed by @ust Ashraf</p>
+        </div>
+        <img
+          class="hero-logo"
+          src="./icons/logo-sekolah.png"
+          alt="Logo sekolah"
+        />
+      </header>
+
+      <section class="controls">
+        <label for="classSelect">Pilih Kelas</label>
+        <select id="classSelect" aria-label="Pilih kelas"></select>
+      </section>
+
+      <section class="summary" aria-live="polite">
+        <article class="summary-card">
+          <p>Jumlah Murid</p>
+          <strong id="studentCount">0</strong>
+        </article>
+        <article class="summary-card">
+          <p>Purata Kelas</p>
+          <strong id="classAverage">0%</strong>
+        </article>
+        <article class="summary-card">
+          <p>Surah Wajib</p>
+          <strong id="surahCount">6</strong>
+        </article>
+      </section>
+
+      <section id="status" class="status">Memuatkan data...</section>
+      <section id="studentsContainer" class="students" aria-live="polite"></section>
+    </main>
+
+    <script src="./app.js"></script>
+    <script src="./pwa-register.js"></script>
+  </body>
+</html>
